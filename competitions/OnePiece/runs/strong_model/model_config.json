@@ -1,0 +1,119 @@
+{
+  "run_name": "strong_model",
+  "architecture": "efficientnet_v2_s",
+  "ensemble": [
+    "fold0.pth",
+    "fold1.pth",
+    "fold2.pth",
+    "fold3.pth",
+    "fold4.pth",
+    "extra_teacher.pth"
+  ],
+  "class_names": [
+    "Ace",
+    "Akainu",
+    "Brook",
+    "Chopper",
+    "Crocodile",
+    "Franky",
+    "Jinbei",
+    "Kurohige",
+    "Law",
+    "Luffy",
+    "Mihawk",
+    "Nami",
+    "Rayleigh",
+    "Robin",
+    "Sanji",
+    "Shanks",
+    "Usopp",
+    "Zoro"
+  ],
+  "num_classes": 18,
+  "head": [
+    1280,
+    18
+  ],
+  "dropout": 0.2,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "pad_color": [
+    124,
+    116,
+    104
+  ],
+  "weights_dtype": "float32",
+  "inference": {
+    "size": 384,
+    "view": "pad"
+  },
+  "data_signature": "d5030b99fb3e578a6ca0a56f496b89e88f88782792c86ad5ca0d70c0a1b28e5b",
+  "oof_metrics": {
+    "accuracy": 0.9891721969961579,
+    "macro_f1": 0.9889504025406253,
+    "log_loss": 0.06211456656222769,
+    "n_validation": 2863,
+    "scope": "oof"
+  },
+  "folds": {
+    "0": {
+      "accuracy": 0.9914383561643836,
+      "macro_f1": 0.9915600730615917,
+      "log_loss": 0.04784016536273355,
+      "epoch": 23
+    },
+    "1": {
+      "accuracy": 0.9897084048027445,
+      "macro_f1": 0.9895026087401049,
+      "log_loss": 0.05589068497381893,
+      "epoch": 23
+    },
+    "2": {
+      "accuracy": 0.9948542024013722,
+      "macro_f1": 0.9948569252055326,
+      "log_loss": 0.07652169247032753,
+      "epoch": 16
+    },
+    "3": {
+      "accuracy": 0.9914236706689536,
+      "macro_f1": 0.9904619669483564,
+      "log_loss": 0.04386121122328993,
+      "epoch": 24
+    },
+    "4": {
+      "accuracy": 0.9931389365351629,
+      "macro_f1": 0.993238177961152,
+      "log_loss": 0.08173668519495858,
+      "epoch": 12
+    }
+  },
+  "training_config": {
+    "seed": 42,
+    "fold": 4,
+    "n_splits": 5,
+    "folds_to_train": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "extra_checkpoints": [
+      "extra_teacher.pth"
+    ],
+    "batch_size": 16,
+    "eval_batch_size": 16,
+    "pretrained": true,
+    "run_tta_search": true,
+    "exact_duplicate_override": true,
+    "device": "auto"
+  }
+}

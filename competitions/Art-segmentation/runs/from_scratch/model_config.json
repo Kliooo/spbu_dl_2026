@@ -1,0 +1,131 @@
+{
+  "run_name": "from_scratch",
+  "architecture": "ArtUNet ensemble (CE + Robust)",
+  "from_scratch": true,
+  "pretrained": false,
+  "voc_ids": [
+    3,
+    4,
+    5,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    15,
+    16,
+    17
+  ],
+  "training": {
+    "seed": 42,
+    "batch_size": 20,
+    "cache_size": 256,
+    "resolution_schedule": {
+      "ce": [[160, 5]],
+      "robust": [[160, 8], [224, 6]]
+    },
+    "high_res_patience": 2,
+    "best_epochs": {
+      "ce": 5,
+      "robust": 8
+    },
+    "external_weights": false,
+    "source": "EMA checkpoints scratch_ce.pt and scratch_robust.pt from Art-segmentation-2; packaged here in model_weights.pth",
+    "split_sha256": "7dbfc929452b3360f10c50b99d86c5cb830dd1f4106825060990855de53ccda3",
+    "sizes": {
+      "fit": 4038,
+      "dev": 922,
+      "audit": 694,
+      "test": 718
+    }
+  },
+  "inference": {
+    "letterbox_size": 256,
+    "model_size": 160,
+    "weights": {
+      "robust": 0.375,
+      "robust_flip": 0.375,
+      "ce": 0.25
+    },
+    "policy": {
+      "3": {
+        "threshold": 0.5,
+        "min_area": 0.0008,
+        "presence": 0.65,
+        "force_empty": false
+      },
+      "4": {
+        "threshold": 0.5,
+        "min_area": 0.0008,
+        "presence": 0.65,
+        "force_empty": false
+      },
+      "5": {
+        "threshold": 0.5,
+        "min_area": 0.0008,
+        "presence": 0.65,
+        "force_empty": false
+      },
+      "8": {
+        "threshold": 0.5,
+        "min_area": 0.0008,
+        "presence": 0.65,
+        "force_empty": false
+      },
+      "9": {
+        "threshold": 0.5,
+        "min_area": 0.0008,
+        "presence": 0.65,
+        "force_empty": false
+      },
+      "10": {
+        "threshold": 0.5,
+        "min_area": 0.0008,
+        "presence": 0.65,
+        "force_empty": false
+      },
+      "11": {
+        "threshold": 0.5,
+        "min_area": 0.0008,
+        "presence": 0.65,
+        "force_empty": true
+      },
+      "12": {
+        "threshold": 0.5,
+        "min_area": 0.0008,
+        "presence": 0.65,
+        "force_empty": false
+      },
+      "13": {
+        "threshold": 0.5,
+        "min_area": 0.0008,
+        "presence": 0.65,
+        "force_empty": false
+      },
+      "15": {
+        "threshold": 0.5,
+        "min_area": 0.0008,
+        "presence": 0.65,
+        "force_empty": false
+      },
+      "16": {
+        "threshold": 0.5,
+        "min_area": 0.0008,
+        "presence": 0.65,
+        "force_empty": false
+      },
+      "17": {
+        "threshold": 0.5,
+        "min_area": 0.0008,
+        "presence": 0.65,
+        "force_empty": false
+      }
+    }
+  },
+  "local_dev_cv_dice": 0.9159684777259827,
+  "local_audit_dice": 0.872738242149353,
+  "reported_kaggle_score": 0.87265,
+  "weights_sha256": "bbd3717964d38afce8f193319c47163b7a8484a44829e7e7bb631c9064e18f7d",
+  "submission_sha256": "a6cf57d4783ae2e764b4f0dbcf76b79a83905dbb11750ba691ed180b48b3d775"
+}

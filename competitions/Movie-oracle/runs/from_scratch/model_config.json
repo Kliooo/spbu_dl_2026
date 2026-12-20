@@ -1,0 +1,47 @@
+{
+  "run_name": "from_scratch",
+  "architecture": "Multimodal HashNet: hashed word/bigram/char-trigram EmbeddingBag text branch + small CNN poster branch + year/length metadata -> MLP with 22 genre logits",
+  "from_scratch": true,
+  "pretrained": false,
+  "external_weights": false,
+  "training": {
+    "seed": 42,
+    "epochs": 20,
+    "best_epoch": 19,
+    "batch_size": 128,
+    "lr": 0.002,
+    "weight_decay": 0.0001,
+    "optimizer": "AdamW + cosine annealing",
+    "loss": "weighted BCE (row weight 1/min(cardinality,3)) + 0.5 * ListNet cross-entropy",
+    "hash_buckets": 65536,
+    "embedding_dim": 48,
+    "max_words": 200,
+    "poster_size": [
+      64,
+      96
+    ],
+    "augmentation": "random horizontal flip",
+    "dev_map3": 0.565404,
+    "dev_map3_flip_tta": 0.56396,
+    "split": {
+      "fit": 4477,
+      "dev": 1131,
+      "test": 1870,
+      "source": ".training/split.csv",
+      "sha256": "5a021d1d11cdfebfeffe8f9f433fe94315318612160fdb1be1e217bbeafebc88"
+    },
+    "source": "Trained from random initialization on competition train data only; no pretrained weights, external data or teacher."
+  },
+  "inference": {
+    "weights": "model_weights.pth",
+    "weights_sha256": "1db19243a4102fcb82db7ce081ee7c08f54a365ff3caa2cdc3c930b189c1312c",
+    "tta": "none (flip TTA was slightly worse on dev: 0.56396 vs 0.56540)",
+    "submission_sha256": "43e29aab7ab35caef1522005ae435d3065b868f735c694f3711c226c1cc92356"
+  },
+  "logs": {
+    "epochs": ".training/epochs.csv",
+    "dev": ".training/dev.csv"
+  },
+  "public_score": null,
+  "score_source": "Local dev split only; this file has not been submitted to Kaggle."
+}

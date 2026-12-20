@@ -1,0 +1,87 @@
+{
+  "run_name": "pretrained",
+  "architecture": "Two-level stacked ensemble: per-genre logistic regression, LightGBM Lambdarank and CatBoost YetiRank, with 9 pair-probability models",
+  "pretrained": true,
+  "from_scratch": false,
+  "uses_pretrained_encoders": [
+    "ai-forever/ru-en-RoSBERTa",
+    "ai-forever/ruRoberta-large",
+    "intfloat/multilingual-e5-large",
+    "timm/vit_so400m_patch16_siglip_gap_256.v2_webli",
+    "CLIP ViT-B/32",
+    "DINOv2 ViT-S/14",
+    "Qwen3-Embedding-0.6B",
+    "BAAI/bge-m3",
+    "RuBERT-tiny2"
+  ],
+  "features": {
+    "dim_per_movie_genre": 184,
+    "components": [
+      "marginals",
+      "text heads",
+      "rank features",
+      "pair probes",
+      "metadata",
+      "genre prior",
+      "kNN label features"
+    ],
+    "knn": {
+      "k": [
+        15,
+        30,
+        60
+      ],
+      "temperature": [
+        0.06,
+        0.03
+      ],
+      "folds": "leave-fold-out"
+    }
+  },
+  "blend": {
+    "stackers": [
+      "logistic",
+      "lambdarank",
+      "catboost"
+    ],
+    "marginal_formula": "0.5 * sqrt(logistic_oof * ranker_oof) + 0.5 * catboost_oof",
+    "weights": [
+      0.5,
+      0.5
+    ],
+    "pair_strength": 0.1875,
+    "pair_models": [
+      "ruen_cls_fusion_text1.00",
+      "ruen_cls_fusion_text0.75",
+      "ruen_cls_fusion_text0.50",
+      "siglip2pad256_fusion",
+      "e5_full_finetune",
+      "e5_pad_finetune_seedavg",
+      "ruen_cls_pad_finetune_seedavg",
+      "ruen_full_finetune",
+      "ruberta_full_finetune"
+    ]
+  },
+  "validation": {
+    "folds": 5,
+    "seed": 42,
+    "stratified": "multilabel",
+    "local_oof_map3": 0.8265424393723253,
+    "fold_map3": [
+      0.82516,
+      0.83445,
+      0.82068,
+      0.83534,
+      0.81708
+    ],
+    "strict_fold_local_oof_map3": 0.82623
+  },
+  "training": {
+    "fit": 5608,
+    "test": 1870,
+    "assets": ".training/predictions.npz"
+  },
+  "submission_sha256": "830317b49dab4d980f2441174715fff7fcbeaec8bb00bdfe66af7a5dffc0507d",
+  "public_score": null,
+  "score_source": "Local out-of-fold estimate; this file has not been submitted to Kaggle in this run."
+}
